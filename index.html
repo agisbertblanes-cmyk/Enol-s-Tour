@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 sorpresas para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#2b1020; --fondo2:#45182f; --tarjeta:#3a1628; --texto:#fbeee6; --suave:#d9b9bd;
+    --oro:#f3b95f; --oro2:#e58a5b; --rosa:#f4a6b5; --modal:#fff6ee; --tinta:#3a1628;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif; color:var(--texto); line-height:1.6;
+    background:radial-gradient(1100px 600px at 50% -10%,var(--fondo2),var(--fondo)) fixed;
+    min-height:100vh; padding:clamp(1.25rem,4vw,3rem) 1.25rem 4rem;
+  }
+  .contenedor{max-width:1000px;margin:0 auto}
+
+  /* ---------- Cabecera ---------- */
+  header{text-align:center;padding:clamp(1.5rem,6vw,4rem) 0 2.5rem}
+  h1{
+    font-family:'Fraunces',Georgia,serif; font-weight:700; line-height:1.05;
+    font-size:clamp(2.4rem,8vw,5rem); letter-spacing:-.02em; text-wrap:balance;
+    animation:entrada 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  header p{max-width:60ch;margin:1.5rem auto 0;color:var(--suave);font-size:clamp(1rem,2.4vw,1.15rem)}
+  .progreso{margin-top:1.75rem;display:inline-flex;align-items:center;gap:.75rem;font-size:.95rem;color:var(--suave)}
+  .barra{width:160px;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--oro),var(--rosa));border-radius:99px;transition:width .8s ease}
+  @keyframes entrada{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+  /* ---------- Cuadrícula ---------- */
+  .cuadricula{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:clamp(.7rem,2vw,1.1rem)}
+  .casilla{
+    position:relative;aspect-ratio:1;border:0;border-radius:22px;cursor:pointer;font:inherit;color:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,filter .3s ease;
+  }
+  .casilla .num{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(2rem,6vw,2.8rem);line-height:1}
+  .casilla .est{font-size:.8rem;font-weight:500}
+  .casilla:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+  /* Bloqueada: opaca y cerrada */
+  .casilla.bloqueada{background:var(--tarjeta);color:var(--suave);opacity:.6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .casilla.bloqueada:hover{opacity:.75}
+  .casilla.vibra{animation:vibrar .5s}
+  @keyframes vibrar{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px) rotate(-2deg)}30%{transform:translateX(8px) rotate(2deg)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+  /* Disponible: brillante */
+  .casilla.disponible{
+    background:linear-gradient(145deg,var(--oro),var(--oro2)); color:var(--tinta);
+    box-shadow:0 10px 26px rgba(243,185,95,.28),0 0 0 0 rgba(243,185,95,.5);
+    animation:latido 2.8s ease-in-out infinite;
+  }
+  .casilla.disponible:hover{transform:translateY(-6px) rotate(-1.5deg) scale(1.04);box-shadow:0 18px 36px rgba(243,185,95,.4)}
+  @keyframes latido{50%{box-shadow:0 10px 26px rgba(243,185,95,.28),0 0 0 9px rgba(243,185,95,0)}}
+
+  /* Ya abierta */
+  .casilla.abierta{
+    background:var(--fondo2);color:var(--texto);animation:none;
+    box-shadow:inset 0 0 0 2px var(--rosa),0 6px 18px rgba(0,0,0,.25);
+  }
+  .casilla.abierta:hover{transform:translateY(-4px)}
+
+  /* ---------- Aviso ---------- */
+  .aviso{
+    position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,40px);opacity:0;pointer-events:none;
+    background:var(--modal);color:var(--tinta);padding:.9rem 1.4rem;border-radius:99px;max-width:92vw;text-align:center;
+    box-shadow:0 14px 40px rgba(0,0,0,.4);font-weight:500;transition:.35s cubic-bezier(.2,.8,.2,1);z-index:30;
+  }
+  .aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Ventana emergente ---------- */
+  .fondo-modal{
+    position:fixed;inset:0;display:grid;place-items:center;padding:1.25rem;z-index:20;
+    background:rgba(24,6,16,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  }
+  .fondo-modal.ver{opacity:1;visibility:visible}
+  .modal{
+    position:relative;background:var(--modal);color:var(--tinta);width:min(560px,100%);max-height:88vh;overflow:auto;
+    border-radius:28px;padding:2.5rem 2rem 2rem;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);
+    transform:translateY(30px) scale(.92) rotate(-1deg);transition:transform .45s cubic-bezier(.2,1.2,.3,1);
+  }
+  .fondo-modal.ver .modal{transform:none}
+  .modal .etiqueta{display:inline-block;background:linear-gradient(145deg,var(--oro),var(--oro2));color:var(--tinta);font-weight:700;border-radius:99px;padding:.2rem 1rem;font-size:.95rem}
+  .modal h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.15;margin:1rem 0 1rem}
+  .modal .cuerpo{font-size:1.08rem;white-space:pre-line}
+  .modal .cuerpo img,.modal .cuerpo video{max-width:100%;border-radius:16px;margin-top:.5rem}
+  .modal .cuerpo a{display:inline-block;margin-top:.5rem;padding:.7rem 1.3rem;border-radius:99px;background:var(--tinta);color:var(--modal);text-decoration:none;font-weight:700;transition:transform .2s}
+  .modal .cuerpo a:hover{transform:scale(1.05)}
+  .cerrar{
+    position:absolute;top:.9rem;right:.9rem;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(58,22,40,.1);color:var(--tinta);font-size:1.3rem;transition:.2s;
+  }
+  .cerrar:hover{background:rgba(58,22,40,.2);transform:rotate(90deg)}
+  .cerrar:focus-visible{outline:3px solid var(--oro2)}
+
+  footer{text-align:center;margin-top:3rem;color:var(--suave);font-size:.9rem}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <!-- ====== CABECERA (edita aquí los textos) ====== -->
+  <header>
+    <h1>Treinta días, treinta razones para sonreír</h1>
+    <p>
+      Querida persona: he preparado 30 sorpresas solo para ti. Cada casilla esconde algo distinto:
+      un mensaje, un recuerdo, un vale o un pequeño plan. Yo iré abriéndolas poco a poco,
+      así que cuando una brille, ¡es tu momento! Las que aún están cerradas tendrán que esperar a que te avise.
+    </p>
+    <div class="progreso"><span id="contador">0 de 30 abiertas</span><div class="barra"><i id="relleno"></i></div></div>
+  </header>
+
+  <main class="cuadricula" id="cuadricula" aria-label="Sorpresas"></main>
+  <footer>Hecho con cariño, solo para ti.</footer>
+</div>
+
+<div class="aviso" id="aviso" role="status"></div>
+
+<div class="fondo-modal" id="fondoModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+    <span class="etiqueta" id="modalNumero"></span>
+    <h2 id="modalTitulo"></h2>
+    <div class="cuerpo" id="modalCuerpo"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ★ PANEL DE CONTROL — AQUÍ ES DONDE TÚ MANDAS ★
+   ---------------------------------------------------------------------
+   Para habilitar una casilla:
+     1. Cambia  desbloqueado: false  por  desbloqueado: true
+     2. Guarda el archivo y súbelo a GitHub (commit).
+     3. En 1-2 minutos la casilla estará disponible en la web.
+   Para volver a cerrarla, cámbialo de nuevo a false.
+
+   En "contenido" puedes poner:
+     • Texto normal (usa \n para saltos de línea).
+     • Un enlace a una imagen (.jpg .png .gif .webp) → se muestra la foto.
+     • Un enlace a un vídeo (.mp4 .webm) → se muestra el vídeo.
+     • Cualquier otro enlace (https://...) → aparece un botón "Abrir sorpresa".
+   ===================================================================== */
+const sorpresas = [
+  { numero: 1,  titulo: "Empezamos con un abrazo",      contenido: "Hoy te debo un abrazo de esos largos, sin prisa y sin móviles.",              desbloqueado: true  },
+  { numero: 2,  titulo: "Nuestro primer recuerdo",      contenido: "Escribe aquí ese recuerdo especial que compartís.",                           desbloqueado: true  },
+  { numero: 3,  titulo: "Vale por una cena",            contenido: "Vale por una cena en tu restaurante favorito. Tú eliges, yo invito.",         desbloqueado: false },
+  { numero: 4,  titulo: "Una foto para ti",             contenido: "https://picsum.photos/600/400",                                               desbloqueado: false },
+  { numero: 5,  titulo: "Lo que más admiro de ti",      contenido: "Escribe aquí algo que admires de esa persona.",                               desbloqueado: false },
+  { numero: 6,  titulo: "Vale por un masaje",           contenido: "Vale por un masaje de 20 minutos. Canjeable cuando quieras.",                 desbloqueado: false },
+  { numero: 7,  titulo: "Nuestra canción",              contenido: "https://www.youtube.com/",                                                    desbloqueado: false },
+  { numero: 8,  titulo: "Una carta pequeña",            contenido: "Querida/o...\n\nEscribe aquí unas líneas desde el corazón.",                  desbloqueado: false },
+  { numero: 9,  titulo: "Plan sorpresa",                contenido: "Prepara algo cómodo: el sábado tengo un plan para ti.",                       desbloqueado: false },
+  { numero: 10, titulo: "Diez cosas que me encantan",   contenido: "1. Tu risa\n2. Tu manera de mirar\n3. ...",                                   desbloqueado: false },
+  { numero: 11, titulo: "Vale por una película",        contenido: "Tú eliges la película, yo pongo las palomitas y no me quejo.",                desbloqueado: false },
+  { numero: 12, titulo: "Un chiste solo nuestro",       contenido: "Escribe aquí vuestro chiste interno.",                                        desbloqueado: false },
+  { numero: 13, titulo: "Mensaje del día",              contenido: "Hoy quiero recordarte que lo estás haciendo genial.",                         desbloqueado: false },
+  { numero: 14, titulo: "Vale por un desayuno",         contenido: "Desayuno en la cama o en tu cafetería favorita. Elige tú.",                   desbloqueado: false },
+  { numero: 15, titulo: "Mitad del camino",             contenido: "¡Vamos por la mitad! Gracias por ser como eres.",                             desbloqueado: false },
+  { numero: 16, titulo: "Un sueño por cumplir",         contenido: "Escribe aquí un sueño que queráis cumplir juntos.",                           desbloqueado: false },
+  { numero: 17, titulo: "Foto del recuerdo",            contenido: "https://picsum.photos/600/400?random=2",                                      desbloqueado: false },
+  { numero: 18, titulo: "Vale por una tarde sin planes",contenido: "Una tarde entera de sofá, manta y cero obligaciones.",                        desbloqueado: false },
+  { numero: 19, titulo: "Gracias por...",               contenido: "Escribe aquí por qué le das las gracias.",                                    desbloqueado: false },
+  { numero: 20, titulo: "Una playlist para ti",         contenido: "https://open.spotify.com/",                                                   desbloqueado: false },
+  { numero: 21, titulo: "Vale por un paseo",            contenido: "Un paseo sin prisa, con helado incluido.",                                    desbloqueado: false },
+  { numero: 22, titulo: "Lo que aprendí contigo",       contenido: "Escribe aquí algo que hayas aprendido de esa persona.",                       desbloqueado: false },
+  { numero: 23, titulo: "Un deseo",                     contenido: "Pide un deseo, el que sea. Haré lo posible por cumplirlo.",                   desbloqueado: false },
+  { numero: 24, titulo: "Vale por un detalle",          contenido: "Un regalito sorpresa que te daré en persona.",                                desbloqueado: false },
+  { numero: 25, titulo: "Cuando te sientas mal",        contenido: "Respira. Eres más fuerte de lo que crees y aquí me tienes.",                  desbloqueado: false },
+  { numero: 26, titulo: "Un vídeo especial",            contenido: "https://www.w3schools.com/html/mov_bbb.mp4",                                  desbloqueado: false },
+  { numero: 27, titulo: "Vale por una escapada",        contenido: "Una escapada de fin de semana. Destino sorpresa.",                            desbloqueado: false },
+  { numero: 28, titulo: "Lo que viene",                 contenido: "Escribe aquí lo que os gustaría hacer el próximo año.",                       desbloqueado: false },
+  { numero: 29, titulo: "Casi llegamos",                contenido: "Una más y se acaba… pero lo nuestro sigue.",                                  desbloqueado: false },
+  { numero: 30, titulo: "La sorpresa final",            contenido: "Escribe aquí el mensaje o regalo final. ¡Gracias por todo!",                  desbloqueado: false }
+];
+/* ===================== FIN DEL PANEL DE CONTROL ===================== */
+/* (Lo de abajo es el funcionamiento; no hace falta tocarlo)            */
+
+const CLAVE = "regalo30_abiertas";
+const $ = id => document.getElementById(id);
+const cuadricula = $("cuadricula"), fondoModal = $("fondoModal"), aviso = $("aviso");
+let ultimoBoton = null, temporizadorAviso;
+
+// Lee y guarda en localStorage las casillas ya abiertas (con protección por si está bloqueado)
+function leerAbiertas(){ try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch(e){ return []; } }
+function guardarAbiertas(a){ try { localStorage.setItem(CLAVE, JSON.stringify(a)); } catch(e){} }
+let abiertas = leerAbiertas();
+
+// Una casilla solo se ve "abierta" si en el código sigue desbloqueada
+const estaAbierta = s => s.desbloqueado && abiertas.includes(s.numero);
+
+function pintar(){
+  cuadricula.innerHTML = "";
+  sorpresas.forEach(s => {
+    const b = document.createElement("button");
+    const estado = !s.desbloqueado ? "bloqueada" : estaAbierta(s) ? "abierta" : "disponible";
+    b.className = "casilla " + estado;
+    b.dataset.numero = s.numero;
+    b.setAttribute("aria-label", `Sorpresa ${s.numero}: ${estado}`);
+    const icono = estado === "bloqueada" ? "🔒" : estado === "abierta" ? "✓" : "🎁";
+    const texto = estado === "bloqueada" ? "Cerrada" : estado === "abierta" ? "Vista" : "¡Ábreme!";
+    b.innerHTML = `<span class="num">${s.numero}</span><span class="est">${icono} ${texto}</span>`;
+    b.addEventListener("click", () => pulsar(s, b));
+    cuadricula.appendChild(b);
+  });
+  const n = sorpresas.filter(estaAbierta).length;
+  $("contador").textContent = `${n} de ${sorpresas.length} abiertas`;
+  $("relleno").style.width = (n / sorpresas.length * 100) + "%";
+}
+
+function pulsar(s, boton){
+  if (!s.desbloqueado){
+    boton.classList.remove("vibra"); void boton.offsetWidth; boton.classList.add("vibra");
+    mostrarAviso("¡Aún no toca! Espera a que te avise para abrir esta sorpresa 💛");
+    return;
+  }
+  ultimoBoton = boton;
+  abrirModal(s);
+  if (!abiertas.includes(s.numero)){ abiertas.push(s.numero); guardarAbiertas(abiertas); }
+}
+
+function mostrarAviso(t){
+  aviso.textContent = t; aviso.classList.add("ver");
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => aviso.classList.remove("ver"), 2800);
+}
+
+// Construye el contenido: texto, imagen, vídeo o enlace (siempre de forma segura)
+function construirContenido(c){
+  const cont = $("modalCuerpo"); cont.innerHTML = "";
+  if (/^https?:\/\/\S+$/i.test(c.trim())){
+    const url = c.trim();
+    if (/\.(jpe?g|png|gif|webp)(\?.*)?$/i.test(url) || url.includes("picsum.photos")){
+      const i = document.createElement("img"); i.src = url; i.alt = "Imagen de la sorpresa"; cont.appendChild(i);
+    } else if (/\.(mp4|webm)(\?.*)?$/i.test(url)){
+      const v = document.createElement("video"); v.src = url; v.controls = true; cont.appendChild(v);
+    } else {
+      const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir sorpresa"; cont.appendChild(a);
+    }
+  } else cont.textContent = c;
+}
+
+function abrirModal(s){
+  $("modalNumero").textContent = "Sorpresa " + s.numero;
+  $("modalTitulo").textContent = s.titulo;
+  construirContenido(s.contenido);
+  fondoModal.classList.add("ver"); fondoModal.setAttribute("aria-hidden","false");
+  $("cerrar").focus();
+}
+
+function cerrarModal(){
+  fondoModal.classList.remove("ver"); fondoModal.setAttribute("aria-hidden","true");
+  $("modalCuerpo").innerHTML = ""; // detiene vídeos al cerrar
+  pintar();
+  const n = ultimoBoton && ultimoBoton.dataset.numero;
+  if (n){ const b = cuadricula.querySelector(`[data-numero="${n}"]`); if (b) b.focus(); }
+}
+
+$("cerrar").addEventListener("click", cerrarModal);
+fondoModal.addEventListener("click", e => { if (e.target === fondoModal) cerrarModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && fondoModal.classList.contains("ver")) cerrarModal(); });
+
+pintar();
+</script>
+</body>
+</html>
